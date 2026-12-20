@@ -1,100 +1,152 @@
 export interface Project {
   id: string;
+  index: string;
   title: string;
-  category: "AI" | "Frontend" | "Full Stack" | "Algorithms" | "Other";
+  subtitle: string;
+  typeLabel: string;
+  scope: "Individual" | "Team";
   description: string;
-  problem: string;
-  solution: string;
+  highlights: string[];
   technologies: string[];
-  features: string[];
+  image: string;
+  imageAlt: string;
   githubUrl: string;
   liveUrl?: string;
-  featured?: boolean;
-  role?: string;
+  backendUrl?: string;
+  primaryCardUrl: string;
+  primaryCardLabel: string;
+  note?: string;
 }
 
-export const featuredProject: Project = {
-  id: "arogya-mitra",
-  title: "ArogyaMitra — AI-Assisted Healthcare Platform",
-  category: "AI",
-  featured: true,
-  role: "Lead Frontend & Interface Developer",
-  description: "An AI-assisted healthcare application designed to improve patient support, symptom guidance, and digital health accessibility through intelligent assistance.",
-  problem: "Patients often struggle to access immediate, easy-to-understand preliminary healthcare information and guidance before consulting a medical professional.",
-  solution: "Built a responsive health assistance platform integrating Python and interactive web interfaces to guide users, summarize health insights, and assist with query navigation.",
-  technologies: ["Python", "Streamlit", "AI API", "HTML/CSS", "JavaScript"],
-  features: [
-    "Intelligent preliminary symptom assistance and guidance interface",
-    "Clean, intuitive health parameter entry and visualization dashboard",
-    "Fast query response processing for patient interaction",
-    "Mobile-friendly responsive UI layout for multi-device access"
-  ],
-  githubUrl: "https://github.com/mokshithamonala/AROGYAMITRA-FINAL"
-};
-
 export const projects: Project[] = [
-  featuredProject,
   {
-    id: "smart-route",
-    title: "Smart Route Optimization System",
-    category: "Algorithms",
-    description: "A smart route optimization system designed to identify efficient travel paths and resource allocations using algorithmic graph approaches.",
-    problem: "Urban transit and delivery paths encounter delay bottlenecks without dynamic route analysis and pathfinding evaluation.",
-    solution: "Implemented algorithmic path computation in C++/Python to evaluate optimal routes, distance calculations, and node navigation efficiently.",
-    technologies: ["C++", "Python", "Data Structures", "Algorithms", "Graph Algorithms"],
-    features: [
-      "Shortest path calculation using graph traversal algorithms",
-      "Dynamic route distance evaluation",
-      "Modular data structure design for rapid lookup",
-      "Interactive command/input evaluation"
+    id: "quickshow",
+    index: "01",
+    title: "QuickShow",
+    subtitle: "Full-Stack Movie Ticket Booking Platform",
+    typeLabel: "Individual Project",
+    scope: "Individual",
+    description:
+      "QuickShow is a full-stack movie ticket booking platform that allows users to discover movies, explore movie details, check available showtimes and book movie tickets through a convenient interface.",
+    highlights: [
+      "Movie discovery and detailed cinema listings powered by the TMDB API",
+      "Showtime browsing and seamless ticket booking workflow",
+      "Secure user authentication and session handling with Clerk",
+      "Event-driven background workflows powered by Inngest",
     ],
-    githubUrl: "https://github.com/mokshithamonala/SmartRoute"
+    technologies: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Clerk",
+      "Inngest",
+      "TMDB API",
+    ],
+    image: "/assets/aistudio/image_47f4a664.png",
+    imageAlt: "QuickShow full-stack movie ticket booking platform preview",
+    liveUrl: "https://quickshow-frontend-oh96.onrender.com/",
+    githubUrl: "https://github.com/mokshithamonala/QUICKSHOW",
+    primaryCardUrl: "https://quickshow-frontend-oh96.onrender.com/",
+    primaryCardLabel: "Open Live Website",
   },
   {
-    id: "campus-compass",
-    title: "Campus Compass — Navigation Platform",
-    category: "Frontend",
-    description: "A campus information and navigation platform designed to help students discover campus resources, department locations, and events effortlessly.",
-    problem: "New students and visitors frequently face confusion navigating large university grounds and identifying facility locations.",
-    solution: "Designed an accessible web portal providing structured campus maps, category searches, and quick building resource lookup.",
-    technologies: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
-    features: [
-      "Interactive building and facility catalog",
-      "Department and lab resource location directory",
-      "Mobile-first responsive navigation UI",
-      "Quick search filter for campus amenities"
+    id: "smartroutes",
+    index: "02",
+    title: "SmartRoutes",
+    subtitle: "AI Driving Intelligence Platform",
+    typeLabel: "Individual Project",
+    scope: "Individual",
+    description:
+      "SmartRoutes is an AI-powered driving intelligence platform designed to provide intelligent route planning, geographical exploration, interactive 3D digital-twin visualization, traffic insights and smarter journey experiences.",
+    highlights: [
+      "Intelligent route planning backed by OSRM, Nominatim, and Overpass API",
+      "Interactive 3D digital-twin visualization built with React Three Fiber and Three.js",
+      "AI-assisted journey and traffic insights powered by Gemini AI",
+      "Real-time reactive state and backend architecture with Convex",
     ],
-    githubUrl: "https://github.com/mokshithamonala"
+    technologies: [
+      "React 19",
+      "Vite",
+      "TypeScript",
+      "Tailwind CSS",
+      "Convex",
+      "Gemini AI",
+      "OSRM",
+      "Nominatim",
+      "Overpass API",
+      "React Three Fiber",
+      "Three.js",
+    ],
+    image: "/assets/aistudio/image_ed1d7bd1.png",
+    imageAlt: "SmartRoutes AI driving intelligence and 3D digital twin preview",
+    backendUrl: "https://smartroutes-backend.onrender.com/",
+    githubUrl: "https://github.com/mokshithamonala/SmartRoutes",
+    primaryCardUrl: "https://github.com/mokshithamonala/SmartRoutes",
+    primaryCardLabel: "View Repository",
+    note: "Backend API hosted separately on Render.",
   },
   {
-    id: "social-scraping",
-    title: "Social Data Analytics & Web Scraping",
-    category: "Other",
-    description: "A Python-based project for automating web data extraction and performing analytics on collected social information.",
-    problem: "Manual extraction of public web data for trend analysis is repetitive, slow, and error-prone.",
-    solution: "Created Python scripts utilizing web scraping libraries to extract, clean, structure, and analyze public web metrics systematically.",
-    technologies: ["Python", "Web Scraping", "Data Parsing", "BeautifulSoup / Requests"],
-    features: [
-      "Automated HTTP request handling and HTML parsing",
-      "Clean structured data formatting and CSV output",
-      "Filtering parameters for targeting specific content selectors",
-      "Robust error handling for web query requests"
+    id: "agrivoice-ai",
+    index: "03",
+    title: "AgriVoice AI",
+    subtitle: "AI-Powered Agriculture Platform",
+    typeLabel: "Individual Project",
+    scope: "Individual",
+    description:
+      "AgriVoice AI is an AI-powered voice-enabled agricultural assistance platform designed to provide farmers with accessible agricultural guidance through multilingual voice interactions. Farmers can interact using voice and receive audio-based responses.",
+    highlights: [
+      "Individual development project focused on voice-first agricultural accessibility",
+      "Supports 5 languages with end-to-end voice interaction",
+      "Integrated Gnani Prisma V3.0 for speech recognition",
+      "Integrated Gnani Timbre for natural voice synthesis and audio responses",
+      "Approximately 6–7 second end-to-end voice response time",
     ],
-    githubUrl: "https://github.com/mokshithamonala/scrapping"
+    technologies: [
+      "Gnani Prisma V3.0",
+      "Gnani Timbre",
+      "React.js",
+      "Python",
+      "FastAPI",
+      "REST APIs",
+    ],
+    image: "/assets/aistudio/image_c6c882a0.png",
+    imageAlt: "AgriVoice AI voice-enabled smart agriculture platform preview",
+    liveUrl: "https://ai-agri-voice-ai-t6tk.vercel.app/",
+    githubUrl: "https://github.com/mokshithamonala/AIAgriVoiceAI",
+    primaryCardUrl: "https://ai-agri-voice-ai-t6tk.vercel.app/",
+    primaryCardLabel: "Open Live Website",
   },
   {
-    id: "snappass-ai",
-    title: "SnapPass-AI Open Source Contributions",
-    category: "AI",
-    description: "UI enhancements and responsive frontend contributions to AI-assisted open source tools within GSSoC 2026.",
-    problem: "Open-source tools require seamless UI integration to make AI capabilities accessible to non-technical users.",
-    solution: "Contributed responsive styling, layout fixes, and component improvements via GitHub pull requests.",
-    technologies: ["JavaScript", "HTML/CSS", "Git", "GitHub Pull Requests"],
-    features: [
-      "Responsive navigation and layout polish",
-      "Accessibility fix implementations",
-      "Collaborative Git pull request workflow"
+    id: "aiadvisory",
+    index: "04",
+    title: "AIAdvisory",
+    subtitle: "AI-Driven Smart Farming Assistant",
+    typeLabel: "Team Project · Infosys Springboard Virtual Internship 7.0",
+    scope: "Team",
+    description:
+      "AIAdvisory is an AI-driven multilingual agricultural advisory platform developed as part of the Infosys Springboard Virtual Internship 7.0. It uses Retrieval-Augmented Generation (RAG) to provide relevant agricultural guidance through voice and text-based queries across multiple Indian languages.",
+    highlights: [
+      "Multilingual agricultural advisory platform supporting up to 5 languages",
+      "Supports both voice and text queries for farmers",
+      "Implemented RAG pipeline using LangChain and ChromaDB",
+      "Built FastAPI backend integrated with a Progressive Web Application interface",
+      "Contributed to multilingual localization and frontend-backend integration",
     ],
-    githubUrl: "https://github.com/mokshithamonala"
-  }
+    technologies: [
+      "React.js",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "LangChain",
+      "RAG",
+      "ChromaDB",
+      "Supabase",
+    ],
+    image: "/assets/aistudio/image_3833ab31.png",
+    imageAlt: "AIAdvisory smart farming digital advisory platform preview",
+    githubUrl: "https://github.com/mokshithamonala/AgriAI-Assistant/tree/main",
+    primaryCardUrl: "https://github.com/mokshithamonala/AgriAI-Assistant/tree/main",
+    primaryCardLabel: "View Repository",
+  },
 ];

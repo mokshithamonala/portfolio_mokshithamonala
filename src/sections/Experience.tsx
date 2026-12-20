@@ -1,109 +1,124 @@
-import React from 'react';
-import { Briefcase, Calendar, CheckCircle2, GitPullRequest, Building } from 'lucide-react';
+import React, { useRef } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { experiences } from '../data/experience';
+import { SectionRibbon } from '../components/SectionRibbon';
+import { SectionScrollRail } from '../components/ScrollProgressRail';
 
 export const Experience: React.FC = () => {
+  const sectionRef = useRef<HTMLElement | null>(null);
+
   return (
-    <section id="experience" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-400 text-xs font-semibold uppercase tracking-wider mb-4">
-            Professional Experience
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Internships & <span className="text-gradient">Open Source</span>
-          </h2>
-          <p className="text-gray-400 text-sm sm:text-base max-w-xl mt-2">
-            Real-world software engineering learning, frontend development, and open-source contributions.
-          </p>
-          <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-violet-500 rounded-full mt-4" />
-        </div>
+    <section
+      id="experience"
+      ref={sectionRef}
+      className="relative py-16 sm:py-20 px-5 sm:px-8 max-w-6xl mx-auto"
+    >
+      <SectionScrollRail targetRef={sectionRef} />
 
-        {/* Timeline Container */}
-        <div className="relative max-w-4xl mx-auto">
-          {/* Vertical Center Line */}
-          <div className="absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500 via-violet-500 to-cyan-500 -translate-x-1/2 opacity-30" />
+      <div className="lg:pl-8">
+        <SectionRibbon
+          number="1"
+          title="Work & Leadership"
+          note="internships, community & open source"
+          tint="peach"
+        />
 
-          <div className="space-y-12">
-            {experiences.map((exp, index) => {
-              const isEven = index % 2 === 0;
-              return (
-                <div
-                  key={exp.title}
-                  className={`relative flex flex-col sm:flex-row items-start ${
-                    isEven ? 'sm:flex-row-reverse' : ''
-                  }`}
-                >
-                  {/* Timeline Node Point */}
-                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 top-0 w-9 h-9 rounded-full bg-[#090d16] border-2 border-blue-500 flex items-center justify-center text-blue-400 shadow-lg shadow-blue-500/30 z-10">
-                    {exp.type.includes('Open Source') ? (
-                      <GitPullRequest size={18} />
-                    ) : (
-                      <Briefcase size={18} />
-                    )}
-                  </div>
-
-                  {/* Timeline Content Box */}
-                  <div className="ml-12 sm:ml-0 sm:w-1/2 sm:px-8 w-full">
-                    <div className="glass-panel rounded-2xl p-6 border border-white/10 hover:border-blue-500/40 transition-all duration-300 relative group">
-                      
-                      {/* Top Meta Header */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold">
-                          <Building size={12} />
-                          {exp.organization}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-xs text-gray-400 font-mono">
-                          <Calendar size={12} />
-                          {exp.period}
-                        </span>
-                      </div>
-
-                      {/* Title & Role */}
-                      <h3 className="text-xl font-bold text-white mb-1 group-hover:text-blue-300 transition-colors">
-                        {exp.title}
-                      </h3>
-                      <div className="text-sm font-semibold text-violet-400 mb-4">
-                        {exp.role}
-                      </div>
-
-                      {/* Description */}
-                      <p className="text-gray-300 text-sm leading-relaxed mb-4">
-                        {exp.description}
-                      </p>
-
-                      {/* Key Highlights Bullets */}
-                      <div className="space-y-2 mb-5">
-                        {exp.highlights.map((item, i) => (
-                          <div key={i} className="flex items-start gap-2">
-                            <CheckCircle2 size={16} className="text-emerald-400 shrink-0 mt-0.5" />
-                            <span className="text-xs text-gray-300 leading-snug">{item}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Tech Stack Badges */}
-                      <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/10">
-                        {exp.techStack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="text-[11px] font-mono px-2.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-gray-300"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-
+        <div className="space-y-6">
+          {experiences.map((exp, idx) => (
+            <motion.article
+              key={exp.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.45,
+                delay: idx * 0.05,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="ink-card rounded-2xl p-6 sm:p-7 relative"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-3">
+                <div className="flex items-start gap-4">
+                  {/* Monogram slot for Prachurya Tech Community until official logo is uploaded */}
+                  {exp.hasPrachuryaMark && (
+                    <div
+                      title="Prachurya Tech Community"
+                      className="w-12 h-12 rounded-xl border-2 border-[var(--card-border)] flex items-center justify-center font-heading-theme font-bold text-2xl text-[var(--accent-sage-dark)] shrink-0"
+                      style={{ backgroundColor: 'var(--accent-mint)' }}
+                    >
+                      P
                     </div>
+                  )}
+
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                      <span className="ribbon-tag">{exp.type}</span>
+                      <span className="text-xs font-mono text-[var(--ink-muted)]">
+                        {exp.organization}
+                      </span>
+                    </div>
+                    <h3 className="font-heading-theme text-xl sm:text-2xl font-bold text-[var(--accent-sage-dark)]">
+                      {exp.title}
+                    </h3>
+                    <p className="text-sm font-semibold text-[var(--ink-primary)] mt-0.5">
+                      {exp.role}
+                    </p>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
 
+                {exp.link && (
+                  <a
+                    href={exp.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-sage-dark)] hand-underline whitespace-nowrap shrink-0"
+                  >
+                    Program site <ArrowUpRight size={13} />
+                  </a>
+                )}
+              </div>
+
+              {exp.projectLabel && (
+                <p className="text-xs sm:text-sm font-medium text-[var(--ink-primary)] mb-3">
+                  <span className="marker-yellow">{exp.projectLabel}</span>
+                </p>
+              )}
+
+              <p className="text-sm text-[var(--ink-secondary)] leading-relaxed mb-4">
+                {exp.description}
+              </p>
+
+              <ul className="space-y-1.5 mb-4">
+                {exp.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2 text-xs sm:text-sm text-[var(--ink-secondary)]"
+                  >
+                    <Check
+                      size={14}
+                      className="text-[var(--accent-sage)] shrink-0 mt-1"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {exp.techStack && exp.techStack.length > 0 && (
+                <div className="pt-3 border-t border-dashed border-[var(--card-border)]/20 flex flex-wrap gap-1.5">
+                  {exp.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-[var(--card-border)]/30 bg-[var(--bg-page)] text-[var(--ink-primary)]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );

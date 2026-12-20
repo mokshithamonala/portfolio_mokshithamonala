@@ -1,98 +1,100 @@
-import React from 'react';
-import { Award, Trophy, ShieldCheck, CheckCircle } from 'lucide-react';
+import React, { useRef } from 'react';
+import { motion } from 'framer-motion';
+import { Award, ShieldCheck } from 'lucide-react';
 import { achievementsList } from '../data/achievements';
 import { certificationsList } from '../data/certifications';
+import { SectionRibbon } from '../components/SectionRibbon';
+import { SectionScrollRail } from '../components/ScrollProgressRail';
 
 export const AchievementsCertifications: React.FC = () => {
+  const sectionRef = useRef<HTMLElement | null>(null);
+
   return (
-    <section id="achievements" className="py-24 relative bg-[#080c16]/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-4">
-            Recognitions & Credentials
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Achievements & <span className="text-gradient">Certifications</span>
-          </h2>
-          <p className="text-gray-400 text-sm sm:text-base max-w-xl mt-2">
-            Verified academic milestones, hackathon participation, and technical certifications.
-          </p>
-          <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-violet-500 rounded-full mt-4" />
-        </div>
+    <section
+      id="achievements"
+      ref={sectionRef}
+      className="relative py-16 sm:py-20 px-5 sm:px-8 max-w-6xl mx-auto"
+    >
+      <SectionScrollRail targetRef={sectionRef} />
 
-        {/* Top Achievements Grid */}
-        <div className="mb-16">
-          <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-            <Trophy className="text-amber-400" size={22} />
-            Verified Achievements & Hackathons
-          </h3>
+      <div className="lg:pl-8">
+        <SectionRibbon
+          number="6"
+          title="Awards & Certs"
+          note="verified milestones & credentials"
+          tint="lavender"
+        />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {achievementsList.map((item) => (
-              <div
-                key={item.title}
-                className="glass-panel rounded-2xl p-6 border border-white/10 hover:border-amber-500/30 transition-all flex items-start gap-4 group"
-              >
-                <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 shrink-0 group-hover:scale-110 transition-transform">
-                  <Award size={24} />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[11px] font-mono uppercase font-bold text-amber-400 px-2.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">
-                      {item.roleTag}
-                    </span>
-                    <span className="text-xs text-gray-500 font-mono">{item.year}</span>
-                  </div>
-                  <h4 className="text-lg font-bold text-white mb-1 group-hover:text-amber-300 transition-colors">
-                    {item.title}
-                  </h4>
-                  <p className="text-xs font-medium text-gray-400 mb-2">
-                    {item.organization}
-                  </p>
-                  <p className="text-xs text-gray-300 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom Certifications Grid */}
-        <div>
-          <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-            <ShieldCheck className="text-blue-400" size={22} />
-            Technical Certifications & Workshops
-          </h3>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {certificationsList.map((cert) => (
-              <div
-                key={cert.name}
-                className="glass-panel rounded-xl p-4 border border-white/10 hover:border-blue-500/30 transition-all flex items-center justify-between group"
-              >
-                <div className="flex items-center gap-3">
-                  <CheckCircle size={18} className="text-blue-400 shrink-0" />
-                  <div>
-                    <h5 className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors leading-snug">
-                      {cert.name}
-                    </h5>
-                    <div className="flex items-center gap-2 mt-1">
-                      <span className="text-xs text-gray-400">{cert.issuer}</span>
-                      <span className="text-[10px] text-gray-500 font-mono">• {cert.year}</span>
-                    </div>
-                  </div>
-                </div>
-                <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-white/5 text-blue-300 border border-white/10 shrink-0">
-                  {cert.badge}
+        {/* Achievements — strictly NO duplicate profile photograph here */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+          {achievementsList.map((item, idx) => (
+            <motion.article
+              key={item.title}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.45,
+                delay: idx * 0.04,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="ink-card rounded-2xl p-5 flex flex-col"
+            >
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span
+                  className="w-9 h-9 rounded-full border border-[var(--card-border)] flex items-center justify-center text-[var(--accent-sage-dark)] shrink-0"
+                  style={{ backgroundColor: 'var(--accent-yellow)' }}
+                >
+                  <Award size={17} />
+                </span>
+                <span className="text-[11px] font-mono text-[var(--ink-muted)] text-right">
+                  {item.roleLabel}
                 </span>
               </div>
-            ))}
-          </div>
+              <h3 className="font-heading-theme text-base font-bold text-[var(--ink-primary)] leading-snug mb-1">
+                {item.title}
+              </h3>
+              <p className="text-xs font-semibold text-[var(--accent-sage-dark)] mb-2">
+                {item.organization}
+              </p>
+              <p className="text-xs text-[var(--ink-secondary)] leading-relaxed mt-auto">
+                {item.description}
+              </p>
+            </motion.article>
+          ))}
         </div>
 
+        {/* Technical Certifications */}
+        <div className="flex items-center gap-2 mb-5">
+          <ShieldCheck size={18} className="text-[var(--accent-sage-dark)]" />
+          <h3 className="font-heading-theme text-lg font-bold text-[var(--ink-primary)]">
+            Certifications
+          </h3>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {certificationsList.map((cert, idx) => (
+            <motion.div
+              key={cert.name}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.4,
+                delay: idx * 0.03,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="rounded-xl border-2 border-dashed border-[var(--card-border)]/50 bg-[var(--card-bg)] p-4"
+            >
+              <p className="font-mono text-[11px] text-[var(--accent-sage-dark)] font-semibold mb-1">
+                {cert.issuer} · {cert.category}
+              </p>
+              <p className="font-heading-theme text-sm font-bold text-[var(--ink-primary)]">
+                {cert.name}
+              </p>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

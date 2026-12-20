@@ -1,49 +1,71 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
+import { ScrollProgressRail } from './components/ScrollProgressRail';
+import { CommandPalette } from './components/CommandPalette';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
-import { Skills } from './sections/Skills';
 import { Experience } from './sections/Experience';
-import { FeaturedProject } from './sections/FeaturedProject';
 import { Projects } from './sections/Projects';
+import { Ecosystem } from './sections/Ecosystem';
+import { Journey } from './sections/Journey';
+import { Skills } from './sections/Skills';
 import { AchievementsCertifications } from './sections/AchievementsCertifications';
 import { Education } from './sections/Education';
-import { GitHubLinkedInCTA } from './sections/GitHubLinkedInCTA';
 import { Contact } from './sections/Contact';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
 
 export function App() {
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-gray-100 font-sans selection:bg-blue-600 selection:text-white">
-      {/* Sticky Glass Navbar */}
-      <Navbar onOpenResume={() => setIsResumeModalOpen(true)} />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen relative">
+        <Navbar onOpenResume={() => setIsResumeModalOpen(true)} />
 
-      {/* Main Portfolio Sections */}
-      <main>
-        <Hero onOpenResume={() => setIsResumeModalOpen(true)} />
-        <About />
-        <Skills />
-        <Experience />
-        <FeaturedProject />
-        <Projects />
-        <AchievementsCertifications />
-        <Education />
-        <GitHubLinkedInCTA />
-        <Contact />
-      </main>
+        {/* Right-edge scroll-progress line with traveling dot & ↑ top button */}
+        <ScrollProgressRail />
 
-      {/* Footer */}
-      <Footer />
+        <main className="pr-10 sm:pr-12 lg:pr-0">
+          <Hero onOpenCommandPalette={() => setIsPaletteOpen(true)} />
+          <About />
+          <Experience />
+          <Projects />
+          <Ecosystem />
+          <Journey />
+          <Skills />
+          <AchievementsCertifications />
+          <Education />
+          <Contact />
+        </main>
 
-      {/* Resume Request Modal */}
-      <ResumeModal
-        isOpen={isResumeModalOpen}
-        onClose={() => setIsResumeModalOpen(false)}
-      />
-    </div>
+        <Footer />
+
+        <ResumeModal
+          isOpen={isResumeModalOpen}
+          onClose={() => setIsResumeModalOpen(false)}
+        />
+
+        <CommandPalette
+          isOpen={isPaletteOpen}
+          onClose={() => setIsPaletteOpen(false)}
+          onOpenResume={() => setIsResumeModalOpen(true)}
+        />
+      </div>
+    </MotionConfig>
   );
 }
 

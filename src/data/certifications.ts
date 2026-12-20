@@ -1,45 +1,38 @@
 export interface CertificationItem {
   name: string;
   issuer: string;
-  year: string;
-  badge: string;
+  category: string;
 }
 
 export const certificationsList: CertificationItem[] = [
   {
-    name: "Microsoft AI Skills Fest 2026",
-    issuer: "Microsoft",
-    year: "2026",
-    badge: "AI & Cloud"
+    name: "Design and Analysis of Algorithms",
+    issuer: "NPTEL",
+    category: "Algorithms",
   },
   {
-    name: "NPTEL Technical Certification",
-    issuer: "NPTEL / IIT",
-    year: "2025",
-    badge: "Computer Science"
+    name: "Python Certification",
+    issuer: "HackerRank",
+    category: "Programming",
+  },
+  {
+    name: "SQL (Basic) Certification",
+    issuer: "HackerRank",
+    category: "Databases",
   },
   {
     name: "MongoDB Atlas Certification",
     issuer: "MongoDB",
-    year: "2025",
-    badge: "Database"
+    category: "Databases",
   },
   {
-    name: "HackerRank Python (Basic)",
-    issuer: "HackerRank",
-    year: "2024",
-    badge: "Programming"
+    name: "Microsoft AI Skills Fest",
+    issuer: "Microsoft",
+    category: "AI & Cloud",
   },
   {
-    name: "HackerRank MySQL (Basic)",
-    issuer: "HackerRank",
-    year: "2024",
-    badge: "Database SQL"
-  },
-  {
-    name: "NxtWave Generative AI Workshop",
+    name: "Generative AI Workshop",
     issuer: "NxtWave",
-    year: "2025",
-    badge: "GenAI"
-  }
+    category: "Generative AI",
+  },
 ];

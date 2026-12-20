@@ -1,72 +1,105 @@
-import React from 'react';
-import { X, FileText, Mail, Linkedin, ArrowUpRight } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { X, Mail, Linkedin, Lock, ArrowUpRight } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { personalInfo } from '../data/personalInfo';
 
-export const ResumeModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
-  if (!isOpen) return null;
+export const ResumeModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
+  isOpen,
+  onClose,
+}) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div className="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-white/20 relative shadow-2xl">
-        
-        <button
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="resume-modal-title"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
           onClick={onClose}
-          className="absolute top-6 right-6 p-2 rounded-full bg-white/10 text-gray-300 hover:text-white hover:bg-white/20 transition-colors"
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs"
         >
-          <X size={20} />
-        </button>
-
-        <div className="flex items-center gap-3 mb-4">
-          <div className="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
-            <FileText size={28} />
-          </div>
-          <div>
-            <h3 className="text-xl font-bold text-white">Resume Access</h3>
-            <span className="text-xs text-blue-400 font-mono">Sai Mokshitha Monala</span>
-          </div>
-        </div>
-
-        <p className="text-gray-300 text-sm leading-relaxed mb-6">
-          Thank you for your interest! To receive the latest updated PDF resume or discuss potential internship opportunities, please reach out directly via email or LinkedIn.
-        </p>
-
-        {/* Quick Contact Options */}
-        <div className="space-y-3 mb-6">
-          <a
-            href={`mailto:${personalInfo.email}?subject=Resume%20Request%20-%20Sai%20Mokshitha%20Monala`}
-            className="flex items-center justify-between p-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 transition-colors text-white font-semibold text-sm"
+          <motion.div
+            initial={{ opacity: 0, y: 16, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="ink-card rounded-2xl max-w-md w-full p-6 sm:p-8 relative"
           >
-            <div className="flex items-center gap-2">
-              <Mail size={18} />
-              <span>Request Resume via Email</span>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close resume request dialog"
+              className="absolute top-4 right-4 p-2 rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--accent-mint)]/50 transition-colors"
+            >
+              <X size={18} />
+            </button>
+
+            <div className="flex items-center gap-3 mb-5">
+              <div
+                className="w-10 h-10 rounded-xl border-2 border-[var(--card-border)] flex items-center justify-center text-[var(--accent-sage-dark)] shrink-0"
+                style={{ backgroundColor: 'var(--accent-mint)' }}
+              >
+                <Lock size={18} />
+              </div>
+              <div>
+                <h3
+                  id="resume-modal-title"
+                  className="font-heading-theme text-lg font-bold text-[var(--ink-primary)]"
+                >
+                  Resume Upon Request
+                </h3>
+                <p className="text-xs font-mono text-[var(--ink-muted)] tabular-nums">
+                  {personalInfo.name} · 2024–2028
+                </p>
+              </div>
             </div>
-            <ArrowUpRight size={16} />
-          </a>
 
-          <a
-            href={personalInfo.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-violet-500/40 text-gray-200 hover:text-white transition-colors text-sm"
-          >
-            <div className="flex items-center gap-2">
-              <Linkedin size={18} className="text-violet-400" />
-              <span>Connect on LinkedIn</span>
+            <p className="text-sm text-[var(--ink-secondary)] leading-relaxed mb-6">
+              For privacy, my resume is not publicly hosted here. Reach out directly via email or
+              LinkedIn and I will gladly share the latest copy.
+            </p>
+
+            <div className="space-y-3">
+              <a
+                href={`mailto:${personalInfo.email}?subject=Resume%20Request%20-%20Sai%20Mokshitha%20Monala`}
+                className="flex items-center justify-between px-4 py-3 rounded-xl bg-[var(--accent-sage)] hover:bg-[var(--accent-sage-dark)] text-white font-semibold text-sm transition-colors border-2 border-[var(--card-border)]"
+              >
+                <span className="flex items-center gap-2">
+                  <Mail size={16} />
+                  Request via Email
+                </span>
+                <ArrowUpRight size={16} />
+              </a>
+
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between px-4 py-3 rounded-xl bg-[var(--card-bg)] border-2 border-[var(--card-border)] hover:bg-[var(--accent-lavender)]/40 text-[var(--ink-primary)] text-sm font-semibold transition-colors"
+              >
+                <span className="flex items-center gap-2">
+                  <Linkedin size={16} className="text-[var(--accent-sage)]" />
+                  Connect on LinkedIn
+                </span>
+                <ArrowUpRight size={16} />
+              </a>
             </div>
-            <ArrowUpRight size={16} />
-          </a>
-        </div>
-
-        <div className="pt-4 border-t border-white/10 flex justify-end">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-gray-400 hover:text-white"
-          >
-            Close Window
-          </button>
-        </div>
-
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

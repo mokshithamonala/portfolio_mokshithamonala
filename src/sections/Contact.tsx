@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Mail, Github, Linkedin, Copy, Check, Send, Sparkles } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Mail, Github, Linkedin, Copy, Check, Send, ArrowUpRight } from 'lucide-react';
 import { personalInfo } from '../data/personalInfo';
+import { SectionRibbon } from '../components/SectionRibbon';
 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -10,205 +12,231 @@ export const Contact: React.FC = () => {
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    window.setTimeout(() => setCopied(false), 2200);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (formData.name && formData.email && formData.message) {
-      // Trigger mailto with prefilled details
-      const mailtoUrl = `mailto:${personalInfo.email}?subject=Portfolio Contact from ${encodeURIComponent(
-        formData.name
-      )}&body=${encodeURIComponent(formData.message + '\n\nSender Email: ' + formData.email)}`;
-      window.location.href = mailtoUrl;
-      setFormSubmitted(true);
-    }
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return;
+    const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
+      `Portfolio Contact from ${formData.name.trim()}`
+    )}&body=${encodeURIComponent(
+      `${formData.message.trim()}\n\nSender Email: ${formData.email.trim()}`
+    )}`;
+    window.location.href = mailtoUrl;
+    setFormSubmitted(true);
   };
 
   return (
-    <section id="contact" className="py-24 relative bg-[#070a12]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4">
-            Get In Touch
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Let's Build <span className="text-gradient">Something Together</span>
-          </h2>
-          <p className="text-gray-400 text-sm sm:text-base max-w-2xl mt-4 leading-relaxed">
-            I'm always interested in learning, building meaningful software, contributing to open source, and exploring opportunities in software and frontend development.
-          </p>
-          <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-violet-500 rounded-full mt-4" />
-        </div>
+    <section
+      id="contact"
+      className="py-16 sm:py-20 px-5 sm:px-8 max-w-6xl mx-auto"
+    >
+      <div className="lg:pl-8">
+        <SectionRibbon
+          number="8"
+          title="Contact"
+          note="say hello anytime"
+          tint="peach"
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Direct Communication Channels */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            
-            {/* Email Box */}
-            <div className="glass-panel rounded-2xl p-6 border border-white/10 relative">
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center">
-                  <Mail size={20} />
-                </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Direct Channels */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 space-y-4"
+          >
+            <div className="ink-card rounded-2xl p-6">
+              <div className="flex items-center justify-between mb-3">
+                <span className="font-mono text-xs uppercase text-[var(--ink-muted)] flex items-center gap-1.5">
+                  <Mail size={14} className="text-[var(--accent-sage-dark)]" />
+                  Email
+                </span>
                 <button
+                  type="button"
                   onClick={handleCopyEmail}
-                  className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-blue-500/40 text-xs font-medium text-gray-300 hover:text-white transition-all flex items-center gap-1.5"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-[var(--card-border)]/40 text-xs font-semibold text-[var(--accent-sage-dark)] hover:bg-[var(--accent-mint)]/50 transition-colors"
                 >
                   {copied ? (
                     <>
-                      <Check size={14} className="text-emerald-400" />
-                      <span className="text-emerald-400 font-semibold">Copied!</span>
+                      <Check size={12} /> Copied
                     </>
                   ) : (
                     <>
-                      <Copy size={14} />
-                      <span>Copy Email</span>
+                      <Copy size={12} /> Copy
                     </>
                   )}
                 </button>
               </div>
-
-              <div className="text-xs uppercase font-mono tracking-wider text-gray-400 mb-1">Direct Email</div>
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="text-lg font-bold text-white hover:text-blue-400 transition-colors break-all"
+                className="text-base font-bold text-[var(--ink-primary)] hand-underline break-all"
               >
                 {personalInfo.email}
               </a>
+              <p className="text-xs text-[var(--ink-muted)] mt-3">
+                Resume available upon request.
+              </p>
             </div>
 
-            {/* Social Links List */}
-            <div className="glass-panel rounded-2xl p-6 border border-white/10 space-y-4">
-              <div className="text-xs uppercase font-mono tracking-wider text-gray-400 mb-2">
-                Connect Across Platforms
-              </div>
+            <div className="ink-card rounded-2xl p-6 space-y-3">
+              <p className="font-mono text-xs uppercase text-[var(--ink-muted)]">Profiles</p>
 
               <a
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-blue-500/40 hover:bg-blue-500/10 transition-all text-gray-200 hover:text-white"
+                className="flex items-center justify-between p-3 rounded-xl border border-[var(--card-border)]/35 hover:bg-[var(--accent-mint)]/45 transition-colors"
               >
-                <div className="flex items-center gap-3">
-                  <Github size={20} className="text-blue-400" />
-                  <div>
-                    <div className="text-sm font-bold">GitHub</div>
-                    <div className="text-xs text-gray-400 font-mono">@mokshithamonala</div>
-                  </div>
-                </div>
-                <span className="text-xs text-blue-400">Visit &rarr;</span>
+                <span className="flex items-center gap-3">
+                  <Github size={18} className="text-[var(--ink-primary)]" />
+                  <span>
+                    <span className="block text-sm font-bold text-[var(--ink-primary)]">
+                      GitHub
+                    </span>
+                    <span className="block text-xs font-mono text-[var(--ink-muted)]">
+                      @mokshithamonala
+                    </span>
+                  </span>
+                </span>
+                <ArrowUpRight size={15} className="text-[var(--accent-sage-dark)]" />
               </a>
 
               <a
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-violet-500/40 hover:bg-violet-500/10 transition-all text-gray-200 hover:text-white"
+                className="flex items-center justify-between p-3 rounded-xl border border-[var(--card-border)]/35 hover:bg-[var(--accent-lavender)]/55 transition-colors"
               >
-                <div className="flex items-center gap-3">
-                  <Linkedin size={20} className="text-violet-400" />
-                  <div>
-                    <div className="text-sm font-bold">LinkedIn</div>
-                    <div className="text-xs text-gray-400 font-mono">Sai Mokshitha Monala</div>
-                  </div>
-                </div>
-                <span className="text-xs text-violet-400">Connect &rarr;</span>
+                <span className="flex items-center gap-3">
+                  <Linkedin size={18} className="text-[#0a66c2]" />
+                  <span>
+                    <span className="block text-sm font-bold text-[var(--ink-primary)]">
+                      LinkedIn
+                    </span>
+                    <span className="block text-xs font-mono text-[var(--ink-muted)]">
+                      in/mokshitha-monala
+                    </span>
+                  </span>
+                </span>
+                <ArrowUpRight size={15} className="text-[var(--accent-sage-dark)]" />
               </a>
             </div>
+          </motion.div>
 
-            {/* Quick Mailto CTA */}
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="w-full py-4 rounded-xl font-bold text-white bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 transition-all shadow-lg shadow-blue-600/30 text-center flex items-center justify-center gap-2"
-            >
-              <Send size={18} />
-              <span>Get In Touch (Send Email)</span>
-            </a>
+          {/* Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 ink-card-lavender rounded-2xl p-6 sm:p-8 relative"
+          >
+            <span aria-hidden="true" className="masking-tape -top-2.5 right-10 -rotate-3" />
 
-          </div>
-
-          {/* Contact Message Form */}
-          <div className="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 relative">
-            <h3 className="text-xl font-bold text-white mb-2">Send a Message</h3>
-            <p className="text-xs text-gray-400 mb-6">
-              Fill out your details below to open your default email client with your message pre-filled.
+            <h3 className="font-heading-theme text-xl font-bold text-[var(--ink-primary)] mb-1">
+              Write a note
+            </h3>
+            <p className="text-xs text-[var(--ink-muted)] mb-5">
+              Opens your email client pre-addressed to {personalInfo.email}.
             </p>
 
             {formSubmitted ? (
-              <div className="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-center space-y-2">
-                <Sparkles size={28} className="text-emerald-400 mx-auto" />
-                <h4 className="text-lg font-bold text-white">Opening Email Client...</h4>
-                <p className="text-xs text-gray-300">
-                  Your message draft has been prepared. If your email client doesn't open automatically, feel free to email directly at{' '}
-                  <strong className="text-emerald-400">{personalInfo.email}</strong>.
+              <div className="p-5 rounded-xl bg-[var(--accent-mint)]/55 border border-[var(--accent-sage)] space-y-3">
+                <p className="font-heading-theme font-bold text-[var(--ink-primary)]">
+                  Draft ready in your email app!
+                </p>
+                <p className="text-sm text-[var(--ink-secondary)]">
+                  If it did not open automatically, email me at{' '}
+                  <a
+                    href={`mailto:${personalInfo.email}`}
+                    className="hand-underline font-semibold text-[var(--ink-primary)]"
+                  >
+                    {personalInfo.email}
+                  </a>
+                  .
                 </p>
                 <button
-                  onClick={() => setFormSubmitted(false)}
-                  className="mt-4 px-4 py-2 text-xs font-semibold text-white bg-emerald-600 rounded-lg hover:bg-emerald-500"
+                  type="button"
+                  onClick={() => {
+                    setFormSubmitted(false);
+                    setFormData({ name: '', email: '', message: '' });
+                  }}
+                  className="px-4 py-2 rounded-full bg-[var(--accent-sage)] text-white text-xs font-semibold border border-[var(--card-border)]"
                 >
-                  Send Another Message
+                  Write another message
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold uppercase text-gray-400 mb-1">
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Alex Rivera"
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 text-sm transition-colors"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-semibold text-[var(--ink-primary)] mb-1"
+                    >
+                      Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="Your name"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-page)] border-[1.5px] border-[var(--card-border)]/50 focus:border-[var(--accent-sage)] text-sm text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-semibold text-[var(--ink-primary)] mb-1"
+                    >
+                      Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="you@example.com"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-page)] border-[1.5px] border-[var(--card-border)]/50 focus:border-[var(--accent-sage)] text-sm text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-none"
+                    />
+                  </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase text-gray-400 mb-1">
-                    Your Email
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="e.g. alex@example.com"
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 text-sm transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold uppercase text-gray-400 mb-1">
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-xs font-semibold text-[var(--ink-primary)] mb-1"
+                  >
                     Message
                   </label>
                   <textarea
+                    id="contact-message"
                     required
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Hello Mokshitha, I'd like to discuss..."
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 text-sm transition-colors resize-none"
+                    placeholder="Hello Mokshitha, I'd love to chat about..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-page)] border-[1.5px] border-[var(--card-border)]/50 focus:border-[var(--accent-sage)] text-sm text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-none resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl font-bold text-white bg-blue-600 hover:bg-blue-500 transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-600/30 text-sm"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--accent-sage)] hover:bg-[var(--accent-sage-dark)] text-white text-sm font-semibold border-2 border-[var(--card-border)] shadow-[3px_3px_0_0_rgba(43,45,41,0.2)] transition-all"
                 >
-                  <Send size={16} />
-                  Send Message
+                  <Send size={14} />
+                  Submit Message
                 </button>
               </form>
             )}
-
-          </div>
-
+          </motion.div>
         </div>
       </div>
     </section>

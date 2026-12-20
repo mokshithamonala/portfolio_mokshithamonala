@@ -1,58 +1,77 @@
 export interface ExperienceItem {
+  id: string;
   title: string;
   role: string;
   organization: string;
-  period: string;
-  location?: string;
-  type: string;
+  type: "Internship" | "Leadership" | "Open Source";
+  projectLabel?: string;
   description: string;
   highlights: string[];
-  techStack: string[];
+  techStack?: string[];
   link?: string;
+  hasPrachuryaMark?: boolean;
 }
 
 export const experiences: ExperienceItem[] = [
   {
+    id: "infosys-springboard",
     title: "Infosys Springboard Virtual Internship 7.0",
-    role: "Virtual Intern — Batch 1",
+    role: "Virtual Intern",
     organization: "Infosys Springboard",
-    period: "2026",
-    type: "Virtual Internship",
-    description: "Completed industry-oriented software development training through practical learning modules, strengthening software engineering, programming and problem-solving skills.",
+    type: "Internship",
+    projectLabel:
+      "Project: AI-Driven Smart Farming Assistant with Multilingual Agricultural Guidance and Farmer Support (AIAdvisory)",
+    description:
+      "Worked on the AIAdvisory team project, building a multilingual agricultural advisory platform that supports farmers through voice and text-based queries powered by Retrieval-Augmented Generation.",
     highlights: [
-      "Engaged in structured software development learning modules and practical assessments.",
-      "Applied core software engineering principles and object-oriented programming to practical tasks.",
-      "Collaborated on practical code exercises and technical problem-solving workflows."
+      "Contributed to the Progressive Web Application (PWA) frontend interface.",
+      "Worked on multilingual localization supporting up to 5 languages.",
+      "Supported integration between the React/TypeScript frontend and the FastAPI/RAG backend.",
     ],
-    techStack: ["Java", "Python", "Software Engineering", "DBMS"]
+    techStack: ["React.js", "TypeScript", "FastAPI", "LangChain", "ChromaDB", "Supabase"],
   },
   {
-    title: "GirlScript Summer of Code (GSSoC) 2026",
-    role: "Open Source Contributor — AI/Agents Track",
+    id: "prachurya",
+    title: "Prachurya Tech Community",
+    role: "Tech Lead",
+    organization: "Prachurya Tech Community",
+    type: "Leadership",
+    hasPrachuryaMark: true,
+    description:
+      "Serving as Tech Lead for Prachurya Tech Community, contributing to technical leadership and collaborative student developer community activities.",
+    highlights: [
+      "Leading technical direction and collaborative software initiatives within the community.",
+      "Supporting peer learning and developer engagement across projects and events.",
+    ],
+  },
+  {
+    id: "gssoc-26",
+    title: "GirlScript Summer of Code ’26",
+    role: "Open Source Contributor",
     organization: "GirlScript Foundation",
-    period: "2026",
-    type: "Open Source Program",
-    description: "Contributed to open-source development and implemented responsive UI improvements while collaborating through GitHub pull requests.",
+    type: "Open Source",
+    description:
+      "Contributing to open-source repositories through collaborative Git and GitHub pull request workflows.",
     highlights: [
-      "Submitted pull requests enhancing frontend responsiveness and user experience.",
-      "Participated in the AI/Agents track, collaborating with mentors and maintainers.",
-      "Contributed UI enhancements and bug fixes to SnapPass-AI and affiliated projects."
+      "Implemented responsive frontend improvements and collaborative code contributions.",
+      "Engaged with maintainers and contributors through structured issue and PR reviews.",
     ],
-    techStack: ["Git", "GitHub", "HTML/CSS", "JavaScript", "AI/Agents Track"],
-    link: "https://gssoc.girlscript.tech/"
+    techStack: ["Git", "GitHub", "Frontend Development", "Open Source"],
+    link: "https://gssoc.girlscript.tech/",
   },
   {
+    id: "cognifyz",
     title: "Cognifyz Technologies",
     role: "Frontend Development Intern",
     organization: "Cognifyz Technologies",
-    period: "2024",
     type: "Internship",
-    description: "Built responsive web pages using HTML, CSS and JavaScript, focusing on responsive layouts, usability and improved user experience across devices.",
+    description:
+      "Built responsive web pages using HTML, CSS and JavaScript, focusing on responsive layouts, usability and improved user experience across devices.",
     highlights: [
-      "Developed web page layouts ensuring seamless cross-device responsiveness.",
-      "Implemented smooth user interface transitions and interactive components.",
-      "Followed web standard accessibility guidelines and clean markup practices."
+      "Developed web page layouts ensuring cross-device responsiveness.",
+      "Implemented clean user interface transitions and interactive components.",
+      "Followed web standard accessibility guidelines and clean markup practices.",
     ],
-    techStack: ["HTML5", "CSS3", "JavaScript", "Responsive Design"]
-  }
+    techStack: ["HTML", "CSS", "JavaScript", "Responsive Design"],
+  },
 ];

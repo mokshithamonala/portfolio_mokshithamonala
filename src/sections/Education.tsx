@@ -1,72 +1,60 @@
 import React from 'react';
-import { GraduationCap, Calendar, BookOpen } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { GraduationCap } from 'lucide-react';
 import { educationList } from '../data/education';
+import { SectionRibbon } from '../components/SectionRibbon';
 
 export const Education: React.FC = () => {
   return (
-    <section id="education" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4">
-            Academic Track
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Education & <span className="text-gradient">Qualifications</span>
-          </h2>
-          <p className="text-gray-400 text-sm sm:text-base max-w-xl mt-2">
-            Verified educational background from secondary school through undergraduate computer science studies.
-          </p>
-          <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-violet-500 rounded-full mt-4" />
-        </div>
+    <section
+      id="education"
+      className="py-16 sm:py-20 px-5 sm:px-8 max-w-6xl mx-auto"
+    >
+      <div className="lg:pl-8">
+        <SectionRibbon
+          number="7"
+          title="Education"
+          note="academic track · 2024–2028"
+          tint="mint"
+        />
 
-        {/* Education Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {educationList.map((edu) => (
-            <div
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {educationList.map((edu, idx) => (
+            <motion.article
               key={edu.degree}
-              className="glass-panel rounded-2xl p-6 sm:p-8 border border-white/10 hover:border-blue-500/40 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.45,
+                delay: idx * 0.06,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="ink-card rounded-2xl p-6 flex flex-col relative"
             >
-              {/* Card Header */}
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-gray-400">
-                    <Calendar size={14} className="text-blue-400" />
-                    {edu.period}
-                  </span>
-                  {edu.scoreLabel && edu.score && (
-                    <div className="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold font-mono">
-                      {edu.scoreLabel}: {edu.score}
-                    </div>
-                  )}
-                </div>
+              {edu.highlight && (
+                <span aria-hidden="true" className="masking-tape -top-2.5 right-6 rotate-6" />
+              )}
 
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600/20 to-violet-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-4 group-hover:scale-110 transition-transform">
-                  <GraduationCap size={24} />
-                </div>
-
-                <h3 className="text-lg font-bold text-white mb-1 group-hover:text-blue-300 transition-colors">
-                  {edu.degree}
-                </h3>
-
-                <div className="text-sm font-semibold text-violet-400 mb-4">
-                  {edu.institution}
-                </div>
-
-                <p className="text-xs text-gray-300 leading-relaxed mb-4">
-                  {edu.details}
-                </p>
+              <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-dashed border-[var(--card-border)]/25">
+                <GraduationCap size={18} className="text-[var(--accent-sage-dark)]" />
+                <span className="font-mono text-xs font-semibold text-[var(--accent-sage-dark)] tabular-nums">
+                  {edu.period}
+                </span>
               </div>
 
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-500 font-mono">
-                <span>Verified Academic Record</span>
-                <BookOpen size={14} className="text-gray-400" />
-              </div>
-            </div>
+              <h3 className="font-heading-theme text-lg font-bold text-[var(--ink-primary)] leading-snug mb-1">
+                {edu.degree}
+              </h3>
+              <p className="text-sm font-semibold text-[var(--accent-sage-dark)] mb-3">
+                {edu.institution}
+              </p>
+              <p className="text-xs text-[var(--ink-secondary)] leading-relaxed mt-auto">
+                {edu.details}
+              </p>
+            </motion.article>
           ))}
         </div>
-
       </div>
     </section>
   );
